@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meu coração é teu 💌</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial, Helvetica, sans-serif;
+background:radial-gradient(circle at top,#1db95433,#000);
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+padding:20px;
+}
+
+.app{
+width:420px;
+max-width:100%;
+background:#121212;
+border-radius:20px;
+padding:24px;
+box-shadow:0 20px 60px rgba(0,0,0,0.8);
+position:relative;
+overflow:hidden;
+}
+
+.header{
+text-align:center;
+margin-bottom:15px;
+}
+
+.header h1{
+font-size:22px;
+margin:0;
+}
+
+.header p{
+margin:5px 0 0 0;
+color:#b3b3b3;
+font-size:14px;
+}
+
+.cover-container{
+width:100%;
+height:240px;
+position:relative;
+overflow:hidden;
+border-radius:14px;
+margin-bottom:15px;
+}
+
+.cover-container img{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0;
+transition:opacity 1.2s ease;
+}
+
+.cover-container img.active{
+opacity:1;
+}
+
+.song-title{
+font-weight:bold;
+font-size:18px;
+}
+
+.song-artist{
+color:#b3b3b3;
+font-size:14px;
+margin-bottom:10px;
+}
+
+.progress{
+height:4px;
+background:#333;
+border-radius:4px;
+overflow:hidden;
+margin:10px 0 15px 0;
+}
+
+.progress-bar{
+height:100%;
+background:#1db954;
+width:0%;
+animation:progress 215s linear infinite;
+}
+
+@keyframes progress{
+0%{width:0}
+100%{width:100%}
+}
+
+.controls{
+display:flex;
+justify-content:center;
+margin-bottom:15px;
+}
+
+.play{
+width:65px;
+height:65px;
+border-radius:50%;
+background:#1db954;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:26px;
+color:black;
+font-weight:bold;
+box-shadow:0 6px 20px rgba(0,0,0,0.5);
+}
+
+.message{
+font-size:14px;
+line-height:1.6;
+color:#eaeaea;
+margin-top:10px;
+}
+
+.gallery{
+margin-top:18px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+}
+
+.gallery img{
+width:100%;
+border-radius:10px;
+}
+
+.footer{
+margin-top:18px;
+text-align:center;
+font-size:13px;
+color:#aaa;
+}
+
+.hearts{
+position:absolute;
+width:100%;
+height:100%;
+left:0;
+top:0;
+pointer-events:none;
+}
+
+.heart{
+position:absolute;
+color:#1db954;
+font-size:18px;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(0);opacity:0}
+50%{opacity:1}
+100%{transform:translateY(-350px);opacity:0}
+}
+
+iframe{
+width:0;
+height:0;
+border:0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<div class="header">
+<h1>Meu coração é teu 💌</h1>
+<p>Para Ana ❤️ • 4 meses</p>
+</div>
+
+<div class="cover-container">
+<img src="foto1.jpg" class="active">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+</div>
+
+<div class="song-title">It's You</div>
+<div class="song-artist">Ali Gatie</div>
+
+<div class="progress">
+<div class="progress-bar"></div>
+</div>
+
+<div class="controls">
+<div class="play">▶</div>
+</div>
+
+<div class="message">
+amor, só queria te lembrar o quanto você é importante pra mim.<br><br>
+
+você é uma das melhores coisas que aconteceram na minha vida. gosto do teu jeito, do teu sorriso e de como você consegue deixar meu dia melhor só de estar comigo.<br><br>
+
+espero continuar vivendo muitos momentos do teu lado ainda.<br><br>
+te amo ❤️
+</div>
+
+<div class="gallery">
+<img src="foto1.jpg">
+<img src="foto2.jpg">
+<img src="foto3.jpg">
+<img src="foto4.jpg">
+</div>
+
+<div class="footer">
+Nossa história começou através da Mari… e desde então cada momento com você tem sido especial ✨
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+</div>
+
+<!-- Música autoplay -->
+<iframe src="https://www.youtube.com/embed/gvyUuxdRdR4?autoplay=1&loop=1"></iframe>
+
+<script>
+
+// slideshow
+let slides=document.querySelectorAll('.cover-container img');
+let index=0;
+
+setInterval(()=>{
+slides[index].classList.remove('active');
+index=(index+1)%slides.length;
+slides[index].classList.add('active');
+},3500);
+
+// corações
+const container=document.getElementById('hearts');
+
+setInterval(()=>{
+let heart=document.createElement('div');
+heart.className='heart';
+heart.innerHTML='❤';
+heart.style.left=Math.random()*100+'%';
+heart.style.bottom='0px';
+heart.style.fontSize=(14+Math.random()*22)+'px';
+container.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+},700);
+
+</script>
+
+</body>
+</html>
